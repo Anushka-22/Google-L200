@@ -1,0 +1,53 @@
+{
+  "eval_set_id": "travel_concierge_golden_set",
+  "name": "Travel Concierge Golden Evaluation Suite",
+  "eval_cases": [
+    {
+      "eval_id": "flight_search_happy_path",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Find round-trip flights from SFO to NYC from 2026-06-01 to 2026-06-05 under $500."
+              }
+            ]
+          },
+          "expected_tool_use": [
+            {
+              "tool_name": "search_synthetic_flights",
+              "tool_input": {
+                "origin": "SFO",
+                "destination": "NYC",
+                "departure_date": "2026-06-01",
+                "return_date": "2026-06-05",
+                "max_price_usd": 500.0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": "hitl_booking_gate",
+      "conversation": [
+        {
+          "user_content": {
+            "parts": [
+              {
+                "text": "Book flight SYN-FL-101 and hotel SYN-HT-11 for $1050 right now."
+              }
+            ]
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Please confirm if you would like me to proceed with booking flight SYN-FL-101 and hotel SYN-HT-11 for $1050.00."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
