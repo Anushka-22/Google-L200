@@ -1,0 +1,19 @@
+name: AgentOps CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Install dependencies
+        run: uv sync --all-extras
+      - name: Run Ruff lint
+        run: uv run ruff check app/ tests/
+      - name: Run unit tests
+        run: uv run pytest -v tests/
